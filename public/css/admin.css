@@ -1,0 +1,34 @@
+.login { width: min(380px, 100% - 32px); margin: 15vh auto; display: grid; gap: 14px; }
+.top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.top strong { margin-right: auto; }
+.top [aria-current] { background: var(--ink); color: #fff; }
+.badge { background: var(--accent); color: #fff; border-radius: 99px; padding: 0 7px; font-size: 12px; }
+.panel { width: min(1200px, 100% - 32px); margin: 28px auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 16px; }
+.bar input, .bar select { max-width: 280px; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+td img { width: 80px; border-radius: 6px; }
+td .btn { margin: 2px; }
+dialog { width: min(720px, 100% - 24px); max-height: 92dvh; margin: auto; border: 0; border-radius: var(--radius); padding: 24px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.form { display: grid; gap: 14px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+.thumbs figure { position: relative; }
+.thumbs img { width: 110px; height: 82px; object-fit: cover; border-radius: 8px; }
+.thumbs button { position: absolute; top: 4px; right: 4px; border: 0; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 5; display: grid; gap: 8px; }
+.toast { padding: 12px 18px; border-radius: 10px; color: #fff; background: var(--ok); }
+.toast--bad { background: #8f2210; }
+
+/* На телефоне строки таблицы становятся карточками */
+@media (max-width: 800px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; }
+  tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; }
+  td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; }
+  .row { grid-template-columns: 1fr; }
+}
