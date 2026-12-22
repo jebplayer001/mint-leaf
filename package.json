@@ -1,0 +1,14 @@
+{
+  "name": "design-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт-портфолио дизайн-студии «Мятый лист»",
+  "type": "module",
+  "scripts": { "start": "node server/index.js" },
+  "engines": { "node": ">=20.12" },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "jose": "^6.0.0"
+  }
+}
