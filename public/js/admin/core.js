@@ -28,7 +28,7 @@ export function toast(text, bad = false) {
   el.className = bad ? 'toast toast--bad' : 'toast';
   el.textContent = text;
   // Открытое окно перекрывает страницу, поэтому показываем внутри него
-  const box = document.querySelector('.toasts');
+  const box = document.querySelector('.toasts') ?? Object.assign(document.createElement('div'), { className: 'toasts' });
   (document.querySelector('dialog[open]') ?? document.body).append(box);
   box.append(el);
   setTimeout(() => el.remove(), 3500);
@@ -40,7 +40,8 @@ export function modal(html) {
   document.querySelector('#app').append(dialog);
   dialog.addEventListener('click', (event) => event.target.matches('[data-close]') && dialog.close());
   dialog.addEventListener('close', () => {
-    document.body.append(document.querySelector('.toasts'));
+    const box = dialog.querySelector('.toasts');
+    if (box) document.body.append(box);
     dialog.remove();
   });
   dialog.showModal();

@@ -43,6 +43,12 @@ document.addEventListener('click', (event) => {
   main.focus({ preventScroll: true });
 });
 
+// Ссылка «К содержимому» только переносит фокус
+document.querySelector('.skip').addEventListener('click', (event) => {
+  event.preventDefault();
+  main.focus();
+});
+
 burger.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', nav.classList.toggle('open'));
 });

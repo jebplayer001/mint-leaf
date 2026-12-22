@@ -16,6 +16,7 @@
 
 /* Секции */
 main { min-height: 70vh; }
+main:focus { outline: none; }
 .section { padding: 80px 0; }
 .section h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 32px; }
 .section--dark { background: var(--ink); color: #fff; }
@@ -29,7 +30,7 @@ main { min-height: 70vh; }
 .hero p, .hero .actions { position: relative; }
 .blob { position: absolute; border-radius: 45% 55% 60% 40%; animation: float 14s ease-in-out infinite alternate; }
 .blob--1 { width: 340px; height: 340px; right: -80px; top: -60px; background: #ffc94d; opacity: .55; }
-.blob--2 { width: 220px; height: 220px; right: 16%; bottom: -90px; background: #b9d4e8; animation-delay: -6s; }
+.blob--2 { width: 220px; height: 220px; right: 16%; bottom: 20px; background: #b9d4e8; animation-delay: -6s; }
 @keyframes float { to { transform: rotate(60deg) translate(-30px, 30px); border-radius: 60% 40% 40% 60%; } }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
