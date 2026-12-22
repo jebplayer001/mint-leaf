@@ -17,7 +17,7 @@ export function rateLimit(max) {
   return (req, res, next) => {
     const now = Date.now();
     const recent = (hits.get(req.ip) ?? []).filter((time) => now - time < 60_000);
-    if (recent.length >= max) throw new HttpError(429, 'Слишком много заявок. Попробуйте через минуту');
+    if (recent.length >= max) throw new HttpError(429, 'Слишком много запросов. Попробуйте через минуту');
     hits.set(req.ip, [...recent, now]);
     next();
   };
